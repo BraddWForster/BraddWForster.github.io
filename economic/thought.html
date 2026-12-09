@@ -16,6 +16,7 @@
         <meta name="viewport" 
             content="width=device-width, 
             initial-scale=1.0"/>
+        <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script> <!-- for math symbols -->
     </head>
     <body>
         <!-- Heading for the website-->
@@ -32,7 +33,43 @@
             </ul>
           </div>
         <!-- Content-->
-         <div id="index-heading">
+        <div id="index-heading">
+            <h3>Household budget constraints in the UK</h3>
+
+            <p><i>“Economists assume that consumers choose the best bundle of goods they can afford.” – (Varian, 2010)</i></p>
+            <p>My purpose is to clear up what economists mean by <i>“can afford”</i> by explaining the budget constraint concept.</p>
+            <h3>The theory behind budget constraints.</h3>
+            <p><b>Consumption bundles:</b> List how much of good one a consumer is choosing to consume, \( x_1 \), and how much of good two a consumer is choosing to consume, \( x_2 \).</p>
+            <img id="image" src="../images/consumption_bundles_v1.png" alt="Different consumption bundles"/>
+             <p><b>Budget set:</b> Suppose we know the price of good one, \( p_{1} \), and the price of good two, \( p_{2} \), as well as the amount of money that the consumer has to spend, \(m\). A budget set is the complete set of affordable bundles given prices and income that the consumer can afford.</p>
+            <p><b>Budget constraint:</b> Set of bundles that costs less than or equal to the amount of income that the consumer has. \[ m\geq p_{1}x_{1}+p_{2}x_{2} \]  </p>
+            <img id="image" src="../images/budget_set_v1.png" alt="Area beneath the curve"/>
+            <p><b>Budget line:</b> Set of bundles that cost exactly the amount of income that the consumer has. \[ m=p_{1}x_{1}+p_{2}x_{2} \]</p>
+            <p>Plotting the budget line requires you to rearrange above: \( x_{2}=m/p_{2}-p_{1}/p_{2}x_{1} \)</p>
+            <img id="image" src="../images/budget_line_v1.png" alt="The budget line"/>
+            <p>Interpret the slope of the budget line as the rate at which the market is willing to substitute good one for good two.</p>
+            <p>Economists say that the slope of the budget line measures the opportunity cost of consuming good two.</p>
+            <p><b>Note:</b> Two goods are enough to understand the theory. Focus on just \(x_1\) and \(x_2\). Later, we will expand our model to three goods, but it is an unnecessary complication.</p>
+            <h3>Extension: Constructing a composite good.</h3>
+            <p>We can let one of the goods represents everything else that the consumer might want to consume. Measure such a composite good in terms of dollars to be spent on goods other than good one. </p>
+            <h3>Let’s use household expenditure data to see what the budget lines might look like for a UK household.</h3>
+            <p>I've constructed an R script that takes UK data and produces:
+                <ul>
+                    <li>a two good budget constraint</li>
+                    <img id="image" style="box-sizing: border-box;" src="../images/hh5_egg_muesli_v1.png" alt="Budget line for household 5."/>
+                    <li>a three good budget constraint</li>
+                    <iframe src="../images/fig_3goods_v1.html" title="Interactive three good budget constraint: eggs, muesli, and semi-skimmed milk" loading="lazy" style="display: block; width: 100%; max-width: 800px; height: 600px; margin: 20px auto; border: 1px solid #AFB3B7; border-radius: 2px; box-sizing: border-box;"></iframe>
+                    <li>a composite good budget constraint</li>
+                    <img id="image" style="box-sizing: border-box;" src="../images/hh5_composite_v1.png" alt="Composite good for household 5"/>
+                </ul>
+            </p>
+                    
+            
+            <p>See code here.</p>
+
+        </div> 
+                 
+        <div id="index-heading">
             <h3>The cost of al fresco dining: Beyond battling bugs</h3>
             <h3>Purpose</h3>
                 <ul>
@@ -78,7 +115,7 @@
 
             <p>Suppose that there is one hospitality business, one individual, and no government.</p>
 
-            <p>The business’ objective is to maximise its profit by choosing how much dining services to offer and the method it uses to produce the services. The business can choose between offering dining services either:</p>
+            <p>The business’s objective is to maximise its profit by choosing how many dining services to offer and the method it uses to produce the services. The business can choose between offering dining services either:</p>
 
             <ul>
                 <li>in the restaurant as well as the sidewalk</li>
@@ -103,11 +140,11 @@
             <div class="definition-box">
                 <p><b>Definition A: Public, private, and mixed goods</b></p>
 
-                <p>Economists distinguish public goods and private goods using two conditions, a public good must be:</p>
+                <p>Economists distinguish public goods and private goods using two conditions: a public good must be:</p>
 
                 <ol>
                     <li>Non-rivalrous: One individual’s use of the good does not detract from another individual’s use of the good.</li>
-                    <p>e.g., A military created to protect the boarder. The protection of one individual does not detract from the protection available to others.</p>
+                    <p>e.g., A military created to protect the border. The protection of one individual does not detract from the protection available to others.</p>
                     <li>Non-excludable: It is not possible to exclude individuals from using the good.</li>
                     <p>e.g., A shipping company that builds a lighthouse to help with navigation. It is not possible to exclude other shipping companies from using the lighthouse to navigate.</p>
                 </ol>
@@ -134,7 +171,7 @@
 
             <p>Consider a city with 100m<sup>2</sup> of sidewalk, a hospitality business, and an individual.</p>
 
-            <p>If the sidewalk is common property, neither the business nor the individual can stop the other from using the sidewalk. This makes the sidewalk non-excludable. Note that a sidewalk is only weakly non-excludable because, in-theory, the firm or individual could pay a security guard to prevent another from using it. But in practice, the cost of excluding people from a sidewalk is higher than the benefit of excluding the other from the sidewalk.</p>
+            <p>If the sidewalk is common property, neither the business nor the individual can stop the other from using the sidewalk. This makes the sidewalk non-excludable. Note that a sidewalk is only weakly non-excludable because, in theory, the firm or individual could pay a security guard to prevent another from using it. But in practice, the cost of excluding people from a sidewalk is higher than the benefit of excluding the other from the sidewalk.</p>
 
             <p>If the business uses 50m<sup>2</sup> of sidewalk for outdoor dining, then that 50m<sup>2</sup> of sidewalk is unavailable to the individual. In other words, the sidewalk is rivalrous.</p>
 
@@ -148,7 +185,7 @@
 
              <div class="definition-box">
                 <p><b>Definition B: Externalities</b></p>
-                <p>Externalities arise when the consumption or production activities of one agent effects the utility or production function of another agent.</p>
+                <p>Externalities arise when the consumption or production activities of one agent affect the utility or production function of another agent.</p>
                 <ul>
                     <li><i>External economies</i> or external benefits arise when the utility or profit function of an agent increases as the result of another’s actions.</li>
                     <li><i>External diseconomies</i> or external costs arise when the utility or profit function of an agent decreases as the result of another’s actions.</li>
@@ -163,40 +200,40 @@
 
              <p>Suppose a government provides 100m<sup>2</sup> of sidewalk to the city. The benefit of using each additional square metre of sidewalk is positive and costs nothing to the business.</p>
 
-             <p>The business will use all the sidewalk thereby maximising its benefit for no cost.</p>
+             <p>The business will use all the sidewalk, thereby maximising its benefit for no cost.</p>
 
-             <p>However, the congestion caused by the business, imposes an external cost on the individual who must now walk on the road placing them in danger.</p>
+             <p>However, the congestion caused by the business imposes an external cost on the individual who must now walk on the road, placing them in danger.</p>
 
              <p><b>External costs can lead to market failure</b></p>
 
-             <p>The businesses decision to use all the sidewalk did not consider the external cost to the individual. As a result, even if the additional benefit to the business from using the last strip of sidewalk is less than the external cost imposed on the consumer, the business will still use all the sidewalk.</p>
+             <p>The business’s decision to use all the sidewalk did not consider the external cost to the individual. As a result, even if the additional benefit to the business from using the last strip of sidewalk is less than the external cost imposed on the consumer, the business will still use all the sidewalk.</p>
 
              <p><b>Market failure provides economic rationale for the government</b></p>
 
-             <p>A government can step-in and correct the market failures by providing the sidewalks and controlling congestion. This is the allocative function of a government.</p>
+             <p>A government can step in and correct the market failures by providing the sidewalks and controlling congestion. This is the allocative function of a government.</p>
 
              <p><b>Government can raise taxes to pay for sidewalks</b></p>
 
              <div class="definition-box">
                 <p><b>Definition C: The principles of tax</b></p>
-                <p>Taxes are collected by governments to not only finance their expenditure but also for the purposes of stabilisation and allocation.</p>
+                <p>Taxes are collected by governments not only to finance their expenditure but also for the purposes of stabilisation and allocation.</p>
              </div>
 
-             <p><b>A user-fee provides the government with the ability to correct the undersupply of sidewalks</b></p>
+             <p><b>A user fee provides the government with the ability to correct the undersupply of sidewalks</b></p>
 
-             <p>A user-fee is a tax based on the benefits-received principle. It is a popular approach to correct market failures caused by mixed goods.</p>
+             <p>A user fee is a tax based on the benefits-received principle. It is a popular approach to correct market failures caused by mixed goods.</p>
 
              <p>The benefits-received principle states that each agent’s tax contributions should be based on the benefits received from the good.</p>
 
-             <p>In other words, the government would raise the revenue necessary to provide the sidewalk by taxing each agent proportional to the benefits they each receive from having access to the sidewalk.</p>
+             <p>In other words, the government would raise the revenue necessary to provide the sidewalk by taxing each agent in proportion to the benefits they each receive from having access to the sidewalk.</p>
             
              <p><b>A tax provides the government with the ability to correct the overconsumption of sidewalks</b></p>
 
-             <p>In theory, the government could charge a fee, on sidewalk congestion, which reduces the businesses’ level of congestion to the point where the joint benefits of the business and individual are maximised.</p>
+             <p>In theory, the government could charge a fee on sidewalk congestion that reduces the business’s level of congestion to the point where the joint benefits of the business and individual are maximised.</p>
 
              <p><b>In practice, measuring the benefits of sidewalks and the costs of congestion is difficult, and the cost associated with deriving this value is prohibitive</b></p>
 
-             <p>To avoid the cost associated with deriving the true benefit-received and the external cost of congestion, a government might base the fee on an estimate of the benefit-received and external cost of congestion.</p>
+             <p>To avoid the cost associated with deriving the true benefit received and the external cost of congestion, a government might base the fee on an estimate of the benefit received and external cost of congestion.</p>
 
              <p><b>Other roles of a government</b></p>
 
@@ -204,7 +241,7 @@
 
              <p>Another role of the government is to ensure that the distribution of income, wealth, and welfare aligns with what the public considers just.</p>
 
-             <p>The solution to the market failure problem may be efficient but it may not be desirable from a distribution perspective. For example, the taxes will reduce the production of outdoor dining, and some employees of these firms may lose their jobs.</p>
+             <p>The solution to the market failure problem may be efficient, but it may not be desirable from a distribution perspective. For example, the taxes will reduce the production of outdoor dining, and some employees of these firms may lose their jobs.</p>
             
              <p><b>At the end of the day, does it really matter who pays?</b></p>
 
@@ -216,9 +253,9 @@
                 <img id="image" src="../images/tax_incidence_producer_v1.png" style = "width: 50%; max-width: 50%;" alt="Producer pays"/>
              </div>
 
-             <p>The figures above show that regardless of who pays the tax, the price individuals pay increases, and the price paid to businesses decreases. As expected, the quantity consumed, and the quantity supplied decreases.</p>
+             <p>The figures above show that regardless of who pays the tax, the price individuals pay increases, and the price paid to businesses decreases. As expected, the quantity consumed and the quantity supplied decrease.</p>
 
-             <p>Note, that in both figures, the change in price/quantity is the same regardless of who pays.</p>
+             <p>Note that in both figures, the change in price/quantity is the same regardless of who pays.</p>
             
             <p><b>However, outdoor dining fees impose different economic costs depending on each agent’s sensitivity to price changes</b></p>
 
@@ -238,18 +275,16 @@
 
             <p>Financial statements may provide clues.</p>
 
-            <p>Total revenue from user-charges was $34 million. Some proportion of revenue from user-charges should come from the outdoor dining fees.</p>
+            <p>Total revenue from user charges was $34 million. Some proportion of revenue from user charges should come from the outdoor dining fees.</p>
 
              <p>In terms of expenditure, $100 million was spent on roading additions and there was $20 million of roading depreciation. A portion of these expenses should come from sidewalks.</p>
 
-             <p>Based on these rough approximations, QLDC is spending more than it is collecting in user-charges. However, these approximations contain biases that cannot be ignored. Therefore, making judgements based on this information is risky.
+             <p>Based on these rough approximations, QLDC is spending more than it is collecting in user charges. However, these approximations contain biases that cannot be ignored. Therefore, making judgements based on this information is risky.
             
 
             <p><b>So, do Queenstown hospitality business owners have the right to complain?</b></p> 
 
-            <p>From an economist’s perspective</p>
-
-            <p>The appropriate fee, for using outdoor public spaces for dining services, depends on whether:</p>
+            <p>From an economist’s perspective, the appropriate fee for using outdoor public spaces for dining services depends on whether:</p>
 
             <ul>
                 <li>the fee is proportional to the benefit received by hospitality businesses</li>
@@ -257,7 +292,7 @@
                 <li>businesses or individuals pay a higher share of the fee</li>
             </ul>
 
-            <p>In practice, measuring these factors is challenging and cost prohibitive.</p>
+            <p>In practice, measuring these factors is challenging and cost-prohibitive.</p>
 
             <p><b>A possible approach to setting the fee</b></p>
 
@@ -272,14 +307,14 @@
             <!---
             
             <h3>Progressive tax theories: Ability-to-pay</h3>
-            <p>Taxes are collected to finance expenditure as well as reallocating resources and stabilising an economy.</p>
+            <p>Taxes are collected to finance expenditure as well as to reallocate resources and stabilise an economy.</p>
             <p>There are two approaches to taxation:</p>
             <ul>
                 <li>benefit principle</li>
                 <li>ability-to-pay principle</li>
             </ul>
-            <p>The benefit principle says the each persons tax contributions should depend on the benefit they get from consuming the good provided by the government. An example of this is charging restaurants for using sidewalks for al fresco dining.</p>
-            <p>Whereas, the ability-to-pay principle is based on equity and justice. It says that equals should be treated equally and unequals should be treated unequally (equity). It also tries to minimise a person's sacrefice from paying tax (justice). Many country's income tax system is based on the ability-to-pay principle.</p>
+            <p>The benefit principle says that each person's tax contributions should depend on the benefit they get from consuming the good provided by the government. An example of this is charging restaurants for using sidewalks for al fresco dining.</p>
+            <p>In contrast, the ability-to-pay principle is based on equity and justice. It says that equals should be treated equally and unequals should be treated unequally (equity). It also tries to minimise a person's sacrifice from paying tax (justice). Many countries' income tax systems are based on the ability-to-pay principle.</p>
             <p>Below, I present two different kinds of an ability-to-pay tax.</p>
             <ul>
                 <li>Equal absolute sacrifice</li>
@@ -302,7 +337,7 @@
                 Enough time has passed to observe the short- to medium-term effects on the United Kingdom.<br>
                 <b> The full extent of the cost is of great interest to politicians, economists, media, and the public.</b> <br>
                     Several London School of Economics Professors have taken it upon themselves to answer this question. <br>
-                    Their work, suggests:
+                    Their work suggests:
             </p>
             <ul>
                 <li>sharp drop in both exports and imports with the EU for the average UK firm</li>
