@@ -222,3 +222,34 @@ a:visited {
     padding-left: 24px;
     margin: auto;
 }
+
+/* Image-left, text-right previews on the Economic Thought index page */
+#index-heading .thumb-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 95%;
+    margin: 20px auto;
+}
+@media screen and (min-width: 800px) {
+    #index-heading .thumb-row {
+        max-width: 800px;
+    }
+}
+#index-heading img.thumbnail {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    margin: 0;
+    border: 1px solid #AFB3B7;
+    border-radius: 2px;
+}
+#index-heading .thumb-row > a {
+    flex: 0 0 40%;
+    max-width: 250px;
+}
+#index-heading .thumb-text p {
+    max-width: 100%;
+    margin: 0 0 12px 0;
+}
