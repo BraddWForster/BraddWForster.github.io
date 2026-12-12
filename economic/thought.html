@@ -41,8 +41,8 @@
             <h3>The theory behind budget constraints.</h3>
             <p><b>Consumption bundles:</b> List how much of good one a consumer is choosing to consume, \( x_1 \), and how much of good two a consumer is choosing to consume, \( x_2 \).</p>
             <img id="image" src="../images/consumption_bundles_v1.png" alt="Different consumption bundles"/>
-             <p><b>Budget set:</b> Suppose we know the price of good one, \( p_{1} \), and the price of good two, \( p_{2} \), as well as the amount of money that the consumer has to spend, \(m\). A budget set is the complete set of affordable bundles given prices and income that the consumer can afford.</p>
-            <p><b>Budget constraint:</b> Set of bundles that costs less than or equal to the amount of income that the consumer has. \[ m\geq p_{1}x_{1}+p_{2}x_{2} \]  </p>
+             <p><b>Budget set:</b> Suppose we know the price of good one, \( p_{1} \), and the price of good two, \( p_{2} \), as well as the amount of money that the consumer has to spend, \(m\). A budget set is the complete set of bundles that the consumer can afford, given prices and income.</p>
+            <p><b>Budget constraint:</b> Set of bundles that cost less than or equal to the amount of income that the consumer has. \[ m\geq p_{1}x_{1}+p_{2}x_{2} \]  </p>
             <img id="image" src="../images/budget_set_v1.png" alt="Area beneath the curve"/>
             <p><b>Budget line:</b> Set of bundles that cost exactly the amount of income that the consumer has. \[ m=p_{1}x_{1}+p_{2}x_{2} \]</p>
             <p>Plotting the budget line requires you to rearrange above: \( x_{2}=m/p_{2}-p_{1}/p_{2}x_{1} \)</p>
@@ -51,20 +51,42 @@
             <p>Economists say that the slope of the budget line measures the opportunity cost of consuming good two.</p>
             <p><b>Note:</b> Two goods are enough to understand the theory. Focus on just \(x_1\) and \(x_2\). Later, we will expand our model to three goods, but it is an unnecessary complication.</p>
             <h3>Extension: Constructing a composite good.</h3>
-            <p>We can let one of the goods represents everything else that the consumer might want to consume. Measure such a composite good in terms of dollars to be spent on goods other than good one. </p>
+            <p>We can let one of the goods represent everything else that the consumer might want to consume. Measure such a composite good in terms of pounds to be spent on goods other than good one. </p>
             <h3>Let’s use household expenditure data to see what the budget lines might look like for a UK household.</h3>
-            <p>I've constructed an R script that takes UK data and produces:
+            <p>I've constructed two R scripts that take UK data and produce:
                 <ul>
                     <li>a two good budget constraint</li>
-                    <img id="image" style="box-sizing: border-box;" src="../images/hh5_egg_muesli_v1.png" alt="Budget line for household 5."/>
                     <li>a three good budget constraint</li>
-                    <iframe src="../images/fig_3goods_v1.html" title="Interactive three good budget constraint: eggs, muesli, and semi-skimmed milk" loading="lazy" style="display: block; width: 100%; max-width: 600px; height: 450px; max-height: 75vw; margin: 20px auto; border: 1px solid #AFB3B7; border-radius: 2px; box-sizing: border-box;"></iframe>
                     <li>a composite good budget constraint</li>
-                    <img id="image" style="box-sizing: border-box;" src="../images/hh5_composite_v1.png" alt="Composite good for household 5"/>
                 </ul>
             </p>
-            
-            <p>See <u><a href="https://github.com/BraddWForster/uk_household_budget_constraints" target="_blank">code</a></u></p>
+            <p>First things first, I downloaded the Living Cost and Food Survey data from the UK Data Service website.</p>
+            <p>Within this database exists a Microsoft Access file that holds records of survey respondents' quantities and expenditures on certain goods. Please note that this data is only for food and drink. I've imported the data into R and tidied it up by:</p>
+            <p>
+                <ul>
+                    <li>Removing respondents with a zero for quantity consumed of a given good.</li>
+                    <li>Removing goods that are classified as takeaways, eating out, or homegrown.</li>
+                    <li>Converting the expenditure into £/week.</li>
+                    <li>Converting quantities into weekly amounts.</li>
+                </ul>
+            </p>
+            <p>Then, I loaded family income data from the survey, which is available in tab format, and merged it with the tidy food expenditure database.</p>
+            <p>After all is said and done, we are left with 4,176 households and 240 food/drink groups.</p>
+            <p>What happens next is that I take a given family and look at how many eggs they consumed and their expenditure on eggs, as well as how much muesli they consumed and their total expenditure on muesli.</p>
+            <p>Finally, using the method outlined in the theory section above, I plot a family's budget constraint for eggs and muesli.</p>
+            <p>This family paid £0.31 per egg and £2.86 per kg of muesli and their gross income was £321.42 per week.</p>
+            <p>Please forgive me. I've been writing this blog in the mornings before work, so breakfast has been on my mind. But we could replicate this for any good that the households in this dataset consumed in the survey period, so please let me know if you want me to consider any specific good via email.</p>
+
+            <h3 class="figure-title">Two-good budget constraint: eggs and muesli</h3>
+            <img id="image" style="box-sizing: border-box;" src="../images/hh5_egg_muesli_v1.png" alt="Budget line for household 5."/>
+
+            <h3 class="figure-title">Composite good budget constraint</h3>
+            <img id="image" style="box-sizing: border-box;" src="../images/hh5_composite_v1.png" alt="Composite good for household 5"/>
+
+            <h3 class="figure-title">Interactive three-good budget constraint: eggs, muesli and semi-skimmed milk</h3>
+            <iframe src="../images/fig_3goods_v1.html" title="Interactive three good budget constraint: eggs, muesli, and semi-skimmed milk" loading="lazy" style="display: block; width: 100%; max-width: 600px; height: 450px; max-height: 75vw; margin: 20px auto; border: 1px solid #AFB3B7; border-radius: 2px; box-sizing: border-box;"></iframe>
+
+            <p>Unfortunately, I needed to use Claude Code to help me finish this off because I've broken my hand recently. But if you want to see the code, please look at the following link: <u><a href="https://github.com/BraddWForster/uk_household_budget_constraints" target="_blank">code</a></u></p>
 
         </div> 
                  
